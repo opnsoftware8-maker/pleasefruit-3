@@ -45,17 +45,62 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/babylonjs@7.0.0/babylon.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@7.0.0/babylonjs.loaders.min.js"></script>
-<script src="config.js"></script>
-<script src="src/events.js"></script>
-<script src="src/health.js"></script>
-<script src="src/debug.js"></script>
-  <script src="src/skill-effects.js"></script>
-  <script src="src/skill-ui.js"></script>
-  <script src="src/combat.js"></script>
-  <script src="src/lighting.js"></script>
-  <script src="src/sunset-sky.js"></script>
-  <script src="src/player-stats.js"></script>
-<script src="src/player-stats-ui.js"></script>
+
+<!-- 1. ระบบกลาง (Events) -->
+<script src="src/core/events.js"></script>
+
+<!-- 2. ค่าตั้งเกม & ข้อมูลโลก (แก้เฉพาะจุดได้ที่นี่) -->
+<script src="src/config/settings.js"></script>
+<script src="src/config/combat-config.js"></script>
+<script src="src/config/lighting-config.js"></script>
+<script src="src/config/map-data.js"></script>
+<script src="src/config/prefabs.js"></script>
+<script src="src/config/monsters.js"></script>
+<script src="src/config/zones.js"></script>
+<script src="src/config/world/helpers.js"></script>
+<script src="src/config/world/east-town.js"></script>
+<script src="src/config/world/west-town.js"></script>
+<script src="src/config/world/main-props.js"></script>
+<script src="src/config/world/clumps.js"></script>
+
+<!-- 3. ระบบเสริม & UI -->
+<script src="src/systems/health.js"></script>
+<script src="src/systems/debug.js"></script>
+<script src="src/systems/lighting.js"></script>
+<script src="src/systems/sunset-sky.js"></script>
+<script src="src/systems/player-stats.js"></script>
+<script src="src/systems/player-stats-ui.js"></script>
+<script src="src/systems/skill-ui.js"></script>
+
+<!-- 4. เอฟเฟกต์สกิล (Plugin Registry) -->
+<script src="src/effects/fx-core.js"></script>
+<script src="src/effects/fx-basic.js"></script>
+<script src="src/effects/fx-sword.js"></script>
+<script src="src/effects/fx-axe.js"></script>
+
+<!-- 5. ระบบต่อสู้ อาวุธ & สกิล Z/X (Plugin Registry) -->
+<script src="src/combat/weapons.js"></script>
+<script src="src/combat/combat-core.js"></script>
+<script src="src/combat/skills/sword-cast.js"></script>
+<script src="src/combat/skills/sonic-dash.js"></script>
+<script src="src/combat/skills/slash-barrage.js"></script>
+<script src="src/combat/skills/piercing-beam.js"></script>
+<script src="src/combat/skills/crescent-wave.js"></script>
+<script src="src/combat/skills/storm-cyclone.js"></script>
+<script src="src/combat/skills/radial-burst.js"></script>
+
+<!-- 6. ระบบหลักของเกม (Init หลัง Babylon โหลดเสร็จ) -->
+<script src="src/core/display.js"></script>
+<script src="src/core/camera.js"></script>
+<script src="src/core/terrain.js"></script>
+<script src="src/core/collision.js"></script>
+<script src="src/core/loader.js"></script>
+<script src="src/core/animations.js"></script>
+<script src="src/core/input.js"></script>
+<script src="src/core/stamina.js"></script>
+<script src="src/core/mob-ai.js"></script>
+
+<!-- 7. Bootstrap เกม -->
 <script>
 (() => {
   const loadScript = src => new Promise((res, rej) => {
